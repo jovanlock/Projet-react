@@ -26,10 +26,8 @@ export default function Login() {
 
       if (res.ok) {
         // Connexion réussie → redirection vers page succès
-        alert(data.message); // ou utiliser react-router pour naviguer
         window.location.href = "/success"; 
       } else {
-        // Email ou mot de passe incorrect
         setError(data.message);
       }
     } catch (err) {
@@ -56,6 +54,9 @@ export default function Login() {
           onChange={(e) => setPassword(e.target.value)}
         />
         <button type="submit">Se connecter</button>
+        <p>
+          Pas de compte ? <a href="/register">Inscrivez-vous ici</a>
+        </p>
       </form>
     </div>
   );
